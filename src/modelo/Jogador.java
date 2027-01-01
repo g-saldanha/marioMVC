@@ -5,6 +5,7 @@ import java.io.Serializable;
 
 public class Jogador implements Serializable {
     private static final long serialVersionUID = 6506063253267916065L;
+    private static final String[] PERSONAGENS = {"mario", "luigi", "princesa_peach", "troopa"};
     private String nome;
     private boolean minhaVez;
     private Posicao posicao;
@@ -58,6 +59,11 @@ public class Jogador implements Serializable {
 
     public void setFotoJogador(ImageIcon fotoJogador) {
         this.fotoJogador = fotoJogador;
+    }
+
+    public void adicionarFotoJogador(int opcao) {
+        String personagem = opcao >= 0 && opcao < PERSONAGENS.length ? PERSONAGENS[opcao] : PERSONAGENS[0];
+        this.setFotoJogador(new ImageIcon(this.getClass().getResource("/imagens/" + personagem + ".jpg")));
     }
 
     public void iniciarJogador(boolean posicao) {
